@@ -1,15 +1,5 @@
 <div id="softwareupdate-tab"></div>
 
-<div id="lister" style="font-size: large; float: right;">
-    <a href="/show/listing/softwareupdate/softwareupdate" title="List">
-        <i class="btn btn-default tab-btn fa fa-list"></i>
-    </a>
-</div>
-<div id="report_btn" style="font-size: large; float: right;">
-    <a href="/show/report/softwareupdate/softwareupdate_report" title="Report">
-        <i class="btn btn-default tab-btn fa fa-th"></i>
-    </a>
-</div>
 <h2 data-i18n="softwareupdate.softwareupdate"></h2>
 
 <div id="softwareupdate-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
