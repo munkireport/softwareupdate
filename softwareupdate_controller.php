@@ -53,6 +53,10 @@ class Softwareupdate_controller extends Module_controller
 
     public function get_binary_widgetx($column = '')
     {
+        if (! in_array($column, ['lastrecommendedupdatesavailable', 'lastupdatesavailable'], true)) {
+            jsonError('Invalid column');
+        }
+
         jsonView(
             Softwareupdate_model::selectRaw("IF($column = 0, 0, 1) AS label")
                 ->selectRaw('count(*) AS count')
