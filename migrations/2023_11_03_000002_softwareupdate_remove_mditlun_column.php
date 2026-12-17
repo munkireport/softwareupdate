@@ -10,9 +10,16 @@ class SoftwareupdateRemoveMditlunColumn extends Migration
     public function up()
     {
         $capsule = new Capsule();
-        $capsule::schema()->table($this->tableName, function (Blueprint $table) {
-            $table->dropColumn('managed_do_it_later_user_notification_times');
-        });
+        $conn = $capsule::connection();
+        $driver = $conn->getDriverName();
+        if ($driver === 'sqlite') {
+            ; // Doesn't exist on some sqlite
+        } else {
+            $capsule = new Capsule();
+            $capsule::schema()->table($this->tableName, function (Blueprint $table) {
+                $table->dropColumn('managed_do_it_later_user_notification_times');
+            });
+        }
     }
 
     public function down()
